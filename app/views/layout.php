@@ -3,7 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title ?? '') ?></title>
+    <?php if(!empty($paykwikLanding)): $paykwikContent=paykwik_page_content($settings);$canonical=category_url('paykwik-kodlari'); ?>
+<title><?= e($paykwikContent['seo_title']) ?></title>
+<meta name="description" content="<?= e($paykwikContent['seo_description']) ?>">
+<link rel="canonical" href="<?= e($canonical) ?>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<?= e($paykwikContent['seo_title']) ?>">
+<meta property="og:description" content="<?= e($paykwikContent['seo_description']) ?>">
+<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:image" content="<?= e(paykwik_page_image($paykwikContent['image'])) ?>">
+<meta property="og:image:alt" content="<?= e($paykwikContent['image_alt']) ?>">
+<?php else: ?><title><?= e($title ?? '') ?></title><?php endif; ?>
     <?php $storefrontCss = APP_ROOT . '/assets/css/storefront.css'; ?>
     <link rel="stylesheet" href="<?= e(url('assets/css/storefront.css')) ?>?v=<?= is_file($storefrontCss) ? (int) filemtime($storefrontCss) : '1' ?>">
     <?php $lightThemeCss = APP_ROOT . '/assets/css/light-theme.css'; ?>
