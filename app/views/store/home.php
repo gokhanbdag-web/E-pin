@@ -1,4 +1,5 @@
 <?php
+require_once APP_ROOT.'/app/home-category-visual.php';
 $decodedSliderSlides=json_decode((string)($settings['slider_slides_json']??'[]'),true);if(!is_array($decodedSliderSlides))$decodedSliderSlides=[];
 $customSliderSlides=array_values(array_filter($decodedSliderSlides,static fn($s)=>is_array($s)&&!empty($s['active'])&&!empty($s['title'])));
 $sliderProducts=array_slice($products??[],0,5);
@@ -43,7 +44,24 @@ $sliderCount=count($sliderItems);
  </div></div><?php endif; ?>
 </section>
 <section class="home-editorial"><header><span class="home-section-kicker">DİJİTAL ALIŞVERİŞ REHBERİ</span><h1>E-pin ve dijital oyun kodları</h1><p>E-pin mağazasında oyun, bakiye ve dijital kod seçeneklerini inceleyebilir; platformunuza ve bütçenize uygun ürünü seçebilirsiniz. Satın almadan önce ürünün bölge, kullanım ve teslimat koşullarını kontrol edin.</p></header>
-<?php if($categories): ?><section><h2>Kategorilere göre alışveriş</h2><div class="home-editorial-grid"><?php foreach($categories as $c): ?><article><h3><a href="<?= e(category_url($c['slug'])) ?>"><?= e($c['name']) ?></a></h3><p><?= e(trim((string)($c['description']??'')) ?: $c['name'].' ürünlerini, paket seçeneklerini ve fiyatlarını inceleyin.') ?></p><a href="<?= e(category_url($c['slug'])) ?>">Ürünleri incele →</a></article><?php endforeach; ?></div></section><?php endif; ?>
+<?php if($categories): ?>
+<section class="home-category-directory" aria-labelledby="home-category-title">
+ <header><span class="home-section-kicker">KATEGORİLERİ KEŞFET</span><h2 id="home-category-title">Kategorilere göre alışveriş</h2><p>Platformunuza ve ihtiyacınıza uygun dijital ürünleri keşfedin.</p></header>
+ <div class="home-category-grid">
+ <?php foreach($categories as $c): ?>
+  <?php $visual=home_category_visual((string)$c['slug']); ?>
+  <article class="home-category-tile">
+   <a class="home-category-card home-category-card--<?= e($visual['tone']) ?>" href="<?= e(category_url($c['slug'])) ?>">
+    <span class="home-category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><?= $visual['svg'] ?></svg></span>
+    <h3><?= e($c['name']) ?></h3>
+    <p><?= e(trim((string)($c['description']??'')) ?: $c['name'].' ürünlerini, paket seçeneklerini ve fiyatlarını inceleyin.') ?></p>
+    <span class="home-category-action">Ürünleri incele <span class="home-category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
+   </a>
+  </article>
+ <?php endforeach; ?>
+ </div>
+</section>
+<?php endif; ?>
 <section><h2>Dijital kod nasıl satın alınır?</h2><div class="home-editorial-grid"><article><h3>01 · Ürünü seçin</h3><p>Hesabınızın platformuna, bölgesine ve ihtiyacınız olan paket tutarına uygun ürünü bulun.</p></article><article><h3>02 · Satın alma koşullarını inceleyin</h3><p>Ürün sayfasındaki fiyatı, varsa ürün seçeneklerini ve teslimat yöntemini kontrol edin. Paykwik paketleri için WhatsApp bağlantısını kullanın.</p></article><article><h3>03 · Kodunuzu kullanın</h3><p>Teslim edilen kodu ilgili platformun kod kullanma ekranında, ürünün kullanım talimatlarına göre değerlendirin. Kodunuzu başkalarıyla paylaşmayın.</p></article></div></section>
 <section><h2>Sık sorulan sorular</h2><div class="home-editorial-faq"><details><summary>E-pin nedir?</summary><p>E-pin, desteklenen dijital platformlarda bakiye, oyun veya başka bir dijital hakkı etkinleştirmek için kullanılan elektronik koddur. Kullanım koşulları ürüne göre değişir.</p></details><details><summary>Dijital kod teslimatı nasıl yapılır?</summary><p>Ürün sayfasında belirtilen teslimat yöntemine göre otomatik veya sipariş sonrası teslimat yapılır. Paykwik satın alma talepleri WhatsApp üzerinden iletilir.</p></details><details><summary>Yanlış bölgeye ait kod alırsam ne olur?</summary><p>Bölge kısıtlaması bulunan kodlar uyumsuz hesaplarda çalışmayabilir. Satın almadan önce ürünün bölge ve platform bilgisini kontrol edin.</p></details><details><summary>Paykwik fiyatları nasıl belirlenir?</summary><p>Euro paketlerinin TL fiyatları referans Euro kuru ve pakete özel fiyatlandırma oranı üzerinden hesaplanır. Referans kurdan en az 1 TL değişim olduğunda fiyatlar yenilenir.</p></details></div></section></section>
 <section class="home-bottom-banner"><div><span class="home-section-kicker">SIRADAKİ MACERAN HAZIR</span><h2>Oyun keyfine ara verme.</h2><p>Platformunu seç, sana uygun dijital ürünü keşfet.</p></div><a href="<?= e(url('search')) ?>">ÜRÜNLERİ KEŞFET <span aria-hidden="true">↗</span></a></section>
