@@ -401,6 +401,35 @@
  }
 }
 
-.paykwik-list{display:flex;flex-direction:column;gap:0}.paykwik-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1rem;padding:1rem;border-bottom:1px solid currentColor}.paykwik-list-row p{margin:0}.paykwik-list-row a{white-space:nowrap}@media(max-width:480px){.paykwik-list-row{gap:.5rem;padding:.75rem .25rem;font-size:.9rem}}
-
-.paykwik-editorial{max-width:960px;margin:2rem auto;line-height:1.7}.paykwik-editorial section{margin:1.75rem 0}.paykwik-guide-image{display:block;width:100%;height:auto;border-radius:16px}.paykwik-editorial details{padding:1rem 0;border-bottom:1px solid currentColor}.paykwik-editorial summary{cursor:pointer;font-weight:600}
+/* Paykwik landing page: isolated layout, shared storefront palette. */
+.paykwik-page{max-width:1200px;margin:24px auto 56px;min-width:0}
+.paykwik-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:clamp(24px,4vw,48px);border-radius:24px;background:linear-gradient(120deg,#10243e,#203d5c);color:#fff;overflow:hidden}
+.paykwik-kicker{display:block;font-size:.72rem;font-weight:750;letter-spacing:.13em;color:var(--accent);margin-bottom:10px}
+.paykwik-hero .paykwik-kicker{color:#a9d0ff}
+.paykwik-hero h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.12;margin:0 0 14px;color:#fff}
+.paykwik-hero p{color:#d6e4f4;line-height:1.65;max-width:48ch;margin:0 0 22px}
+.paykwik-hero a{display:inline-flex;gap:12px;align-items:center;color:#fff;border-bottom:1px solid #9ebbd7;padding-bottom:5px;font-weight:650}
+.paykwik-hero-art{min-width:0}.paykwik-hero-art img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;border-radius:14px}
+.paykwik-section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:36px 0 16px;scroll-margin-top:24px}
+.paykwik-section-heading h2,.paykwik-faq h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0;line-height:1.25}
+.paykwik-section-heading>span{color:var(--muted);font-size:.85rem}
+.paykwik-page .category-toolbar{margin:0 0 14px}
+.paykwik-list{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft)}
+.paykwik-list-row,.paykwik-list-labels{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,160px) 120px;align-items:center;gap:20px;padding:14px 24px}
+.paykwik-list-labels{background:var(--surface-soft);color:var(--muted);font-size:.78rem;font-weight:650}
+.paykwik-list-row{border-top:1px solid var(--line)}.paykwik-list-row:hover{background:var(--surface-hover)}
+.paykwik-package{display:flex;align-items:center;gap:14px;min-width:0}.paykwik-package>div{min-width:0;overflow-wrap:anywhere}
+.paykwik-package-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:12px;background:#eaf1ff;color:#2458a8;font-size:1.45rem;font-weight:700}
+.paykwik-list-row p{margin:4px 0 0;color:var(--muted);font-size:.8rem}.paykwik-price{font-size:1.12rem;font-variant-numeric:tabular-nums}
+.paykwik-list-row a{white-space:nowrap;text-align:center;border-radius:9px;padding:10px 14px}
+.paykwik-editorial{margin-top:42px;line-height:1.7}
+.paykwik-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.paykwik-guide-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;min-width:0}
+.paykwik-guide-number{display:inline-block;color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.08em;margin-bottom:10px}
+.paykwik-guide-panel h3{font-size:1.15rem;margin:0 0 10px}.paykwik-guide-panel p,.paykwik-faq p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.paykwik-rate-note{display:inline-block;margin-top:14px;color:var(--accent2);font-weight:600}
+.paykwik-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px;margin-top:24px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.paykwik-faq h2{margin-bottom:12px}.paykwik-faq details{padding:15px 0;border-bottom:1px solid var(--line)}.paykwik-faq details:first-child{padding-top:0}.paykwik-faq details:last-child{border:0;padding-bottom:0}
+.paykwik-faq summary{cursor:pointer;font-weight:650}.paykwik-faq details p{margin-top:10px}
+@media(max-width:760px){.paykwik-hero,.paykwik-faq,.paykwik-guide-grid{grid-template-columns:minmax(0,1fr)}.paykwik-hero{gap:20px}.paykwik-hero-art img{max-height:150px}.paykwik-list-row,.paykwik-list-labels{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:12px}.paykwik-package{gap:8px}.paykwik-package-icon{flex-basis:34px;height:34px;font-size:1.1rem}.paykwik-price{font-size:.95rem}.paykwik-list-row a{padding:9px;font-size:.85rem}.paykwik-guide-panel,.paykwik-faq{padding:20px}}
+@media(max-width:380px){.paykwik-package-icon{display:none}.paykwik-list-row,.paykwik-list-labels{gap:6px;padding:10px}.paykwik-list-row a{padding:8px 6px}}
