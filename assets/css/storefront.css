@@ -400,3 +400,5 @@
   transform:translateY(0);
  }
 }
+
+.paykwik-list{display:flex;flex-direction:column;gap:0}.paykwik-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1rem;padding:1rem;border-bottom:1px solid currentColor}.paykwik-list-row p{margin:0}.paykwik-list-row a{white-space:nowrap}@media(max-width:480px){.paykwik-list-row{gap:.5rem;padding:.75rem .25rem;font-size:.9rem}}
