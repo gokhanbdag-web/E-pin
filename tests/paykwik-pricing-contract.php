@@ -3,9 +3,11 @@ declare(strict_types=1);
 require_once dirname(__DIR__).'/app/paykwik.php';
 $cases = [
  [10.0,55.0,20.0,660.0],
+ [10.0,68.002,0.0,680.0],
+ [10.0,68.05,0.0,681.0],
  [20.0,55.0,20.0,1320.0],
- [50.0,55.3446,20.0,3320.68],
- [100.0,55.3446,0.0,5534.46],
+ [50.0,55.3446,20.0,3321.0],
+ [100.0,55.3446,0.0,5534.0],
 ];
 foreach ($cases as [$eur,$rate,$margin,$expected]) {
  $actual=paykwik_calculate_price($eur,$rate,$margin);
