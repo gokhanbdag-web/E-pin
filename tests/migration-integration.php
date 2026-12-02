@@ -60,7 +60,8 @@ assert_true(has_column($single, 'products', 'paykwik_eur_amount') && has_column(
 $paykwikRows=$single->query("SELECT paykwik_eur_amount,paykwik_margin_percent,price,status FROM products WHERE paykwik_enabled=1 ORDER BY paykwik_eur_amount")->fetchAll(PDO::FETCH_ASSOC);
 assert_true(count($paykwikRows)===19, 'Migration must create all nineteen Paykwik denominations.');
 $expectedEuro=[10.0,15.0,20.0,25.0,30.0,35.0,40.0,45.0,50.0,60.0,70.0,80.0,90.0,100.0,150.0,200.0,250.0,500.0,1000.0];
-foreach($paykwikRows as $index=>$row){assert_true((float)$row['paykwik_eur_amount']===$expectedEuro[$index], 'Paykwik denomination order or amount is incorrect.');assert_true((float)$row['paykwik_margin_percent']===20.0, 'Initial Paykwik margin must be 20 percent.');assert_true($row['status']==='active', 'Paykwik products must be published.');}
+$expectedMargins=[23.092,20.679,17.662,15.851,15.248,15.334,14.494,14.443,14.041,13.438,13.007,12.684,12.432,13.136,12.231,11.326,11.869,10.421,9.878];
+foreach($paykwikRows as $index=>$row){assert_true((float)$row['paykwik_eur_amount']===$expectedEuro[$index], 'Paykwik denomination order or amount is incorrect.');assert_true(abs((float)$row['paykwik_margin_percent']-$expectedMargins[$index])<0.00001, 'Paykwik margin must match the requested denomination.');assert_true($row['status']==='active', 'Paykwik products must be published.');}
 
 assert_true(has_table($single, 'login_attempts'), 'Login rate-limit table is missing from single-vendor installs.');
 assert_true(!has_table($single, 'seller_profiles'), 'Single-vendor install must not create marketplace tables.');
