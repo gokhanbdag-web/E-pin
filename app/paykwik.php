@@ -69,7 +69,25 @@ function paykwik_latest_rate(PDO $pdo, bool $refreshIfNewDay = true): ?array {
     return $cached;
 }
 
+function paykwik_reference_rate(PDO $pdo): ?float {
+    $value = $pdo->query("SELECT setting_value FROM settings WHERE setting_key='paykwik_pricing_reference_rate'")->fetchColumn();
+    return is_numeric($value) && (float)$value > 0 ? (float)$value : null;
+}
+
+function paykwik_rate_threshold_reached(float $reference, float $current): bool {
+    return abs((int)round($current * 1000000) - (int)round($reference * 1000000)) >= 1000000;
+}
+
 function paykwik_refresh_product_prices(PDO $pdo, array $rate): int {
+    $pdo->beginTransaction();
+    try {
+        $pdo->exec("INSERT IGNORE INTO settings(setting_key,setting_value) VALUES('paykwik_pricing_reference_rate','0')");
+        $reference = (float)$pdo->query("SELECT setting_value FROM settings WHERE setting_key='paykwik_pricing_reference_rate' FOR UPDATE")->fetchColumn();
+        $current = (float)$rate['rate'];
+        if ($reference > 0 && !paykwik_rate_threshold_reached($reference, $current)) {
+            $pdo->commit();
+            return 0;
+        }
     $q = $pdo->query('SELECT id,paykwik_eur_amount,paykwik_margin_percent FROM products WHERE paykwik_enabled=1 AND paykwik_eur_amount IS NOT NULL');
     $update = $pdo->prepare('UPDATE products SET price=? WHERE id=? AND paykwik_enabled=1');
     $count = 0;
@@ -78,5 +96,11 @@ function paykwik_refresh_product_prices(PDO $pdo, array $rate): int {
         $update->execute([number_format($price, 2, '.', ''), (int) $product['id']]);
         $count += $update->rowCount() > 0 ? 1 : 0;
     }
-    return $count;
+        $pdo->prepare("UPDATE settings SET setting_value=? WHERE setting_key='paykwik_pricing_reference_rate'")->execute([number_format($current,6,'.','')]);
+        $pdo->commit();
+        return $count;
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
 }
