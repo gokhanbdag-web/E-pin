@@ -63,5 +63,22 @@ $sliderCount=count($sliderItems);
 </section>
 <?php endif; ?>
 <section><h2>Dijital kod nasıl satın alınır?</h2><div class="home-editorial-grid"><article><h3>01 · Ürünü seçin</h3><p>Hesabınızın platformuna, bölgesine ve ihtiyacınız olan paket tutarına uygun ürünü bulun.</p></article><article><h3>02 · Satın alma koşullarını inceleyin</h3><p>Ürün sayfasındaki fiyatı, varsa ürün seçeneklerini ve teslimat yöntemini kontrol edin. Paykwik paketleri için WhatsApp bağlantısını kullanın.</p></article><article><h3>03 · Kodunuzu kullanın</h3><p>Teslim edilen kodu ilgili platformun kod kullanma ekranında, ürünün kullanım talimatlarına göre değerlendirin. Kodunuzu başkalarıyla paylaşmayın.</p></article></div></section>
-<section><h2>Sık sorulan sorular</h2><div class="home-editorial-faq"><details><summary>E-pin nedir?</summary><p>E-pin, desteklenen dijital platformlarda bakiye, oyun veya başka bir dijital hakkı etkinleştirmek için kullanılan elektronik koddur. Kullanım koşulları ürüne göre değişir.</p></details><details><summary>Dijital kod teslimatı nasıl yapılır?</summary><p>Ürün sayfasında belirtilen teslimat yöntemine göre otomatik veya sipariş sonrası teslimat yapılır. Paykwik satın alma talepleri WhatsApp üzerinden iletilir.</p></details><details><summary>Yanlış bölgeye ait kod alırsam ne olur?</summary><p>Bölge kısıtlaması bulunan kodlar uyumsuz hesaplarda çalışmayabilir. Satın almadan önce ürünün bölge ve platform bilgisini kontrol edin.</p></details><details><summary>Paykwik fiyatları nasıl belirlenir?</summary><p>Euro paketlerinin TL fiyatları referans Euro kuru ve pakete özel fiyatlandırma oranı üzerinden hesaplanır. Referans kurdan en az 1 TL değişim olduğunda fiyatlar yenilenir.</p></details></div></section></section>
+<section class="home-faq" aria-labelledby="home-faq-title">
+ <header class="home-faq-heading"><span class="home-section-kicker">YARDIM MERKEZİ</span><h2 id="home-faq-title">Sık sorulan sorular</h2><p>Dijital ürünler, satın alma ve teslimat hakkında merak ettikleriniz.</p></header>
+ <div class="home-faq-grid">
+ <?php $homeFaq=[
+ ['E-pin nedir?','E-pin, desteklenen dijital platformlarda bakiye, oyun veya başka bir dijital hakkı etkinleştirmek için kullanılan elektronik koddur. Kullanım koşulları ürüne göre değişir.'],
+ ['Dijital kod teslimatı nasıl yapılır?','Ürün sayfasında belirtilen teslimat yöntemine göre otomatik veya sipariş sonrası teslimat yapılır. Paykwik satın alma talepleri WhatsApp üzerinden iletilir.'],
+ ['Yanlış bölgeye ait kod alırsam ne olur?','Bölge kısıtlaması bulunan kodlar uyumsuz hesaplarda çalışmayabilir. Satın almadan önce ürünün bölge ve platform bilgisini kontrol edin.'],
+ ['Paykwik fiyatları nasıl belirlenir?','Euro paketlerinin TL fiyatları referans Euro kuru ve pakete özel fiyatlandırma oranı üzerinden hesaplanır. Referans kurdan en az 1 TL değişim olduğunda fiyatlar yenilenir.'],
+ ['Satın aldığım kodu nasıl kullanırım?','Ürün detayındaki kullanım talimatlarını izleyin. İlgili platformda hesabınıza giriş yaparak uygun kod etkinleştirme ekranını kullanın.'],
+ ['Sipariş durumumu nereden takip edebilirim?','Hesabınıza giriş yaparak siparişlerinize ulaşabilir, ödeme ve teslimat durumunu inceleyebilirsiniz.'],
+ ['Dijital ürünlerde iade mümkün mü?','İade koşulları ürünün türüne, teslimat durumuna ve geçerli tüketici haklarına göre değerlendirilir. Teslimat ve iade sayfamızdaki koşulları inceleyin.'],
+ ['Kodum çalışmazsa ne yapmalıyım?','Önce platform, hesap bölgesi ve kod girişini kontrol edin. Sorun devam ederse sipariş bilgilerinizle destek ekibine ulaşın; kodunuzu herkese açık şekilde paylaşmayın.']
+ ]; foreach($homeFaq as $i=>[$question,$answer]): ?>
+ <details class="home-faq-item"><summary><span class="home-faq-number" aria-hidden="true"><?= sprintf('%02d',$i+1) ?></span><span class="home-faq-question"><?= e($question) ?></span><span class="home-faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path class="home-faq-plus" d="M12 5v14"/></svg></span></summary><div class="home-faq-answer"><p><?= e($answer) ?></p></div></details>
+ <?php endforeach; ?>
+ </div>
+ <div class="home-faq-footer"><span>Aradığınız cevabı bulamadınız mı?</span><a href="<?= e(url('page/sss')) ?>">Tüm soruları incele →</a><a href="<?= e(url('page/iletisim')) ?>">İletişime geç →</a></div>
+</section></section>
 <section class="home-bottom-banner"><div><span class="home-section-kicker">SIRADAKİ MACERAN HAZIR</span><h2>Oyun keyfine ara verme.</h2><p>Platformunu seç, sana uygun dijital ürünü keşfet.</p></div><a href="<?= e(url('search')) ?>">ÜRÜNLERİ KEŞFET <span aria-hidden="true">↗</span></a></section>
