@@ -16,6 +16,15 @@ require_once APP_ROOT.'/app/paykwik-content.php';
 if(!is_file(APP_ROOT.'/config.php')){require APP_ROOT.'/install/index.php';exit;}
 $path=app_route_path_from_uri((string)($_SERVER['REQUEST_URI']??'/'),app_base_path());
 $path=$path?:'home';
+require_once APP_ROOT.'/app/seo.php';
+if ($path==='robots.txt') {
+ header('Content-Type: text/plain; charset=UTF-8');
+ echo "User-agent: *\nAllow: /\nSitemap: ".seo_absolute(url('sitemap.xml'))."\n";exit;
+}
+if ($path==='sitemap.xml') {
+ header('Content-Type: application/xml; charset=UTF-8');
+ echo seo_sitemap(db());exit;
+}
 $paykwikRoute = category_route_slug_from_path($path)==='paykwik-kodlari';
 if(str_starts_with($path,'product/')){
  $type=db()->prepare("SELECT paykwik_enabled FROM products WHERE slug=? AND status='active'");
@@ -291,7 +300,7 @@ if($path==='search'){
  if((function_exists('mb_strlen')?mb_strlen($term,'UTF-8'):strlen($term))>=2){$like='%'.$term.'%';$q=db()->prepare("SELECT p.id,p.name,p.slug,p.short_description,p.price,p.image,c.name AS category_name FROM products p LEFT JOIN categories c ON c.id=p.category_id WHERE p.status='active' AND (p.name LIKE ? OR p.short_description LIKE ? OR p.description LIKE ? OR c.name LIKE ?) ORDER BY ".$sortSql." LIMIT 60");$q->execute([$like,$like,$like,$like]);$searchProducts=$q->fetchAll();}
  render('store/search',['title'=>$term!==''?'Arama: '.$term:'Ürün ara','searchTerm'=>$term,'searchSort'=>$sort,'searchProducts'=>$searchProducts]);exit;
 }
-if(str_starts_with($path,'page/')){$slug=substr($path,5);$st=db()->prepare("SELECT title,content FROM pages WHERE slug=? AND status='active'");$st->execute([$slug]);$page=$st->fetch();if(!$page){http_response_code(404);$page=['title'=>'Sayfa bulunamadı','content'=>''];}render('store/page',['title'=>$page['title'],'page'=>$page]);exit;}
+if(str_starts_with($path,'page/')){$slug=substr($path,5);$st=db()->prepare("SELECT slug,title,content FROM pages WHERE slug=? AND status='active'");$st->execute([$slug]);$page=$st->fetch();if(!$page){http_response_code(404);$page=['title'=>'Sayfa bulunamadı','content'=>''];}render('store/page',['title'=>$page['title'],'page'=>$page]);exit;}
 if(str_starts_with($path,'category/')||str_starts_with($path,'categor/')){
  $legacyPrefix=str_starts_with($path,'category/')?9:8;$legacySlug=rawurldecode(substr($path,$legacyPrefix));
  $st=db()->prepare("SELECT slug FROM categories WHERE slug=? AND status='active' LIMIT 1");$st->execute([$legacySlug]);$legacyCategory=$st->fetch();
@@ -311,6 +320,6 @@ if($categorySlug!==null){
 }
 if(!app_is_home_path($path)){http_response_code(404);render('store/not-found',['title'=>'Sayfa bulunamadı']);exit;}
 $settings=[];foreach(db()->query('SELECT setting_key,setting_value FROM settings')->fetchAll() as $r)$settings[$r['setting_key']]=$r['setting_value'];
-$categories=db()->query("SELECT id,name,slug FROM categories WHERE status='active' ORDER BY sort_order,name")->fetchAll();
+$categories=db()->query("SELECT id,name,slug,description FROM categories WHERE status='active' ORDER BY sort_order,name")->fetchAll();
 $products=db()->query("SELECT id,name,slug,short_description,price,image FROM products WHERE status='active' ORDER BY sort_order,id DESC LIMIT 24")->fetchAll();
 render('store/home',['title'=>$settings['site_title']??'E-pin mağazası','settings'=>$settings,'categories'=>$categories,'products'=>$products]);
