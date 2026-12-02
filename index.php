@@ -16,6 +16,11 @@ require_once APP_ROOT.'/app/paykwik-content.php';
 if(!is_file(APP_ROOT.'/config.php')){require APP_ROOT.'/install/index.php';exit;}
 $path=app_route_path_from_uri((string)($_SERVER['REQUEST_URI']??'/'),app_base_path());
 $path=$path?:'home';
+if(in_array($path,['yazilim-lisanslari','category/yazilim-lisanslari','kategori/yazilim-lisanslari'],true)){
+    $query=(string)($_SERVER['QUERY_STRING']??'');
+    header('Location: '.category_url('yazilim-uyelik').($query!==''?'?'.$query:''),true,301);
+    exit;
+}
 require_once APP_ROOT.'/app/seo.php';
 if ($path==='robots.txt') {
  header('Content-Type: text/plain; charset=UTF-8');
