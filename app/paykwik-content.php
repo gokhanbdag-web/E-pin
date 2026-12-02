@@ -28,6 +28,6 @@ function paykwik_page_image(string $image): string {
 }
 
 function paykwik_whatsapp_url(array $product): string {
- $message='Merhaba, '.$product['name'].' paketini satın almak istiyorum. Görüntülenen fiyat: '.number_format((float)$product['price'],2,',','.').' TL. Bilgi alabilir miyim?';
+ $message='Merhaba, '.$product['name'].' paketini satın almak istiyorum. Görüntülenen fiyat: '.number_format((float)$product['price'],0,',','.').' TL. Bilgi alabilir miyim?';
  return 'https://wa.me/905326647032?text='.rawurlencode($message);
 }

@@ -6,4 +6,4 @@ if(paykwik_page_content(['paykwik_page_heading'=>'Test'])['heading']!=='Test')th
 if(paykwik_page_faq("bad\nQuestion | Answer")!==[['Question','Answer']])throw new RuntimeException('FAQ parsing invalid');
 
 $link=paykwik_whatsapp_url(['name'=>'Paykwik 15 Euro','price'=>999.5]);
-if(!str_starts_with($link,'https://wa.me/905326647032?text=')||!str_contains(rawurldecode($link),'999,50 TL'))throw new RuntimeException('WhatsApp link invalid');
+if(!str_starts_with($link,'https://wa.me/905326647032?text=')||!str_contains(rawurldecode($link),'1.000 TL'))throw new RuntimeException('WhatsApp link invalid');

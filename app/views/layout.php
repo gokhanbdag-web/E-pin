@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
+    <link rel="icon" type="image/png" sizes="96x96" href="<?= e(url('favicon.php')) ?>">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php if(!empty($paykwikLanding)): $paykwikContent=paykwik_page_content($settings);$canonical=category_url('paykwik-kodlari'); ?>

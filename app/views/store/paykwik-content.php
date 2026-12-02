@@ -1,6 +1,6 @@
 <?php
 $faq=paykwik_page_faq($paykwikContent['faq']);
-$items=[];foreach($products as $p){if(empty($p['paykwik_enabled']))continue;$items[]=['@type'=>'ListItem','position'=>count($items)+1,'item'=>['@type'=>'Product','name'=>$p['name'],'url'=>url('product/'.rawurlencode($p['slug'])),'offers'=>['@type'=>'Offer','price'=>number_format((float)$p['price'],2,'.',''),'priceCurrency'=>'TRY','url'=>url('product/'.rawurlencode($p['slug']))]]];}
+$items=[];foreach($products as $p){if(empty($p['paykwik_enabled']))continue;$items[]=['@type'=>'ListItem','position'=>count($items)+1,'item'=>['@type'=>'Product','name'=>$p['name'],'url'=>url('product/'.rawurlencode($p['slug'])),'offers'=>['@type'=>'Offer','price'=>number_format((float)$p['price'],0,'.',''),'priceCurrency'=>'TRY','url'=>url('product/'.rawurlencode($p['slug']))]]];}
 $schema=['@context'=>'https://schema.org','@graph'=>[
  ['@type'=>'BreadcrumbList','itemListElement'=>[['@type'=>'ListItem','position'=>1,'name'=>'Ana sayfa','item'=>url()],['@type'=>'ListItem','position'=>2,'name'=>$paykwikContent['heading'],'item'=>category_url('paykwik-kodlari')]]],
  ['@type'=>'ItemList','itemListElement'=>$items],
