@@ -8,7 +8,7 @@ function paykwik_content_fields(): array {
  'image'=>['Görsel yolu veya HTTPS adresi','assets/images/paykwik-guide.svg'],
  'image_alt'=>['Görsel alternatif metni','Paykwik Euro paketi, TL fiyatı ve dijital kod satın alma rehberi'],
  'about'=>['Paykwik nedir?','Paykwik, mağazamızda Euro tutarıyla listelenen dijital kod ürünüdür. Kullanım koşulları ve kabul edildiği hizmetler ilgili sağlayıcıya göre değişebilir.'],
- 'guide'=>['Paykwik nasıl satın alınır?','Listeden istediğiniz Euro paketini seçin. Ürün detayında teslimat ve fiyat bilgilerini inceleyin. Sepete ekleyin ve ödeme adımlarını tamamlayın.'],
+ 'guide'=>['Paykwik nasıl satın alınır?','Listeden istediğiniz Euro paketini seçin ve WhatsApp ile satın al düğmesine basın. Açılan mesajda paket ve görüntülenen TL fiyatı yer alır. Ödeme ve teslimat koşullarını temsilciyle doğrulayın.'],
  'pricing'=>['Paykwik fiyatları nasıl hesaplanır?','TL satış fiyatı, Euro paket tutarı, TCMB Euro döviz satış kuru ve mağazanın kâr oranı kullanılarak hesaplanır. Ödenecek tutarı sipariş öncesinde kontrol edin.'],
  'usage'=>['Paykwik kodu nasıl kullanılır?','Satın almadan önce kullanacağınız hizmetin Paykwik kabul ettiğini ve ilgili paket koşullarını doğrulayın. Teslim edilen kodu yalnızca güvenilir ve yetkili kullanım ekranında girin. Kodunuzu üçüncü kişilerle paylaşmayın.'],
  'faq'=>['Sıkça sorulan sorular (her satır: soru | cevap)','Paykwik fiyatları neden değişir? | Euro kuru veya mağazanın kâr oranı değiştiğinde TL fiyatı değişebilir.
@@ -25,4 +25,9 @@ function paykwik_page_faq(string $raw): array {
 }
 function paykwik_page_image(string $image): string {
  return str_starts_with($image,'https://')?$image:url($image);
+}
+
+function paykwik_whatsapp_url(array $product): string {
+ $message='Merhaba, '.$product['name'].' paketini satın almak istiyorum. Görüntülenen fiyat: '.number_format((float)$product['price'],2,',','.').' TL. Bilgi alabilir miyim?';
+ return 'https://wa.me/905326647032?text='.rawurlencode($message);
 }
