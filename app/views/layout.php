@@ -4,17 +4,19 @@
     <link rel="icon" type="image/png" sizes="96x96" href="<?= e(url('favicon.php')) ?>">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php if(!empty($paykwikLanding)): $paykwikContent=paykwik_page_content($settings);$canonical=category_url('paykwik-kodlari'); ?>
-<title><?= e($paykwikContent['seo_title']) ?></title>
-<meta name="description" content="<?= e($paykwikContent['seo_description']) ?>">
-<link rel="canonical" href="<?= e($canonical) ?>">
-<meta property="og:type" content="website">
-<meta property="og:title" content="<?= e($paykwikContent['seo_title']) ?>">
-<meta property="og:description" content="<?= e($paykwikContent['seo_description']) ?>">
-<meta property="og:url" content="<?= e($canonical) ?>">
-<meta property="og:image" content="<?= e(paykwik_page_image($paykwikContent['image'])) ?>">
-<meta property="og:image:alt" content="<?= e($paykwikContent['image_alt']) ?>">
-<?php else: ?><title><?= e($title ?? '') ?></title><?php endif; ?>
+    <?php require_once APP_ROOT.'/app/seo.php'; $seo=seo_metadata($view,get_defined_vars()); if(!empty($paykwikLanding)) $paykwikContent=paykwik_page_content($settings); ?>
+<title><?= e($seo['title']) ?></title>
+<meta name="robots" content="<?= e($seo['robots']) ?>">
+<?php if($seo['description']!==''): ?><meta name="description" content="<?= e($seo['description']) ?>"><?php endif; ?>
+<?php if($seo['canonical']): ?>
+<link rel="canonical" href="<?= e($seo['canonical']) ?>">
+<meta property="og:type" content="<?= e($seo['type']) ?>">
+<meta property="og:title" content="<?= e($seo['title']) ?>">
+<meta property="og:description" content="<?= e($seo['description']) ?>">
+<meta property="og:url" content="<?= e($seo['canonical']) ?>">
+<?php if($seo['image']): ?><meta property="og:image" content="<?= e($seo['image']) ?>"><?php endif; ?>
+<?php foreach($seo['schema'] as $node): ?><script type="application/ld+json"><?= json_encode($node,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE) ?></script><?php endforeach; ?>
+<?php endif; ?>
     <?php $storefrontCss = APP_ROOT . '/assets/css/storefront.css'; ?>
     <link rel="stylesheet" href="<?= e(url('assets/css/storefront.css')) ?>?v=<?= is_file($storefrontCss) ? (int) filemtime($storefrontCss) : '1' ?>">
     <?php $lightThemeCss = APP_ROOT . '/assets/css/light-theme.css'; ?>
