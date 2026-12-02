@@ -64,7 +64,12 @@ function seo_metadata(string $view, array $data): array {
             $p=$data['page']; if (empty($p['slug'])) break;
             $m['canonical']=seo_absolute(url('page/'.rawurlencode($p['slug'])));
             $m['description']=seo_text((string)$p['content']);
-            $m['schema'][]=$schema+['@type'=>'WebPage','name'=>$p['title'],'url'=>$m['canonical'],'description'=>$m['description'],'inLanguage'=>'tr'];
+            $about=in_array($p['slug'],['hakkimizda','about','about-us'],true);
+            if ($about) {
+                $m['title']=$brand.' Hakkında | Dijital Oyun ve E-pin Mağazası';
+                $m['description']=$brand.' mağazasını, dijital ürün kategorilerini, hizmet anlayışımızı, misyonumuzu ve satın alma süreçlerini keşfedin.';
+            }
+            $m['schema'][]=$schema+['@type'=>$about?'AboutPage':'WebPage','name'=>$p['title'],'url'=>$m['canonical'],'description'=>$m['description'],'inLanguage'=>'tr'];
             break;
     }
     if ($m['canonical']) $m['robots']='index, follow, max-image-preview:large';
