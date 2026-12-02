@@ -15,7 +15,14 @@ $meta=[
 if(config('business_mode')!=='multi_vendor'&&$resource==='sellers')$resource='overview';
 if(!isset($meta[$resource])&&!in_array($resource,['overview','reports','settings','slider','inventory','payments','orders','refunds','tickets','sellers','seller_payments' ,'backup','paykwik'],true))$resource='overview';
 if($_SERVER['REQUEST_METHOD']==='POST'){csrf_check();$action=(string)($_POST['action']??'');try{
- if($resource==='paykwik'&&$action==='refresh_rate'){$rate=paykwik_fetch_tcmb_rate();paykwik_store_rate(db(),$rate);$updated=paykwik_refresh_product_prices(db(),$rate);flash('success','TCMB Euro satış kuru güncellendi: '.number_format((float)$rate['rate'],4,',','.').' TL. '.$updated.' ürün fiyatı yenilendi.');}
+ if($resource==='paykwik'&&$action==='save_content'){
+ $values=[];foreach(paykwik_content_fields() as $key=>$field){$value=trim((string)($_POST['content'][$key]??''));if($value===''||strlen($value)>16000)throw new RuntimeException('İçerik alanları boş veya çok uzun olamaz.');$values[$key]=$value;}
+ if(!preg_match('~^(?:https://[^\\s]+|assets/images/[a-zA-Z0-9._-]+|uploads/[a-zA-Z0-9/_-]+\\.[a-zA-Z0-9]+)$~D',$values['image']))throw new RuntimeException('Geçerli görsel yolu girin.');
+ if(!paykwik_page_faq($values['faq']))throw new RuntimeException('En az bir geçerli soru ve cevap girin.');
+ $pdo=db();$pdo->beginTransaction();try{$q=$pdo->prepare('INSERT INTO settings(setting_key,setting_value) VALUES(?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');foreach($values as $key=>$value)$q->execute(['paykwik_page_'.$key,$value]);$pdo->commit();}catch(Throwable $e){$pdo->rollBack();throw $e;}
+ flash('success','Paykwik sayfa içeriği kaydedildi.');
+ }
+ elseif($resource==='paykwik'&&$action==='refresh_rate'){$rate=paykwik_fetch_tcmb_rate();paykwik_store_rate(db(),$rate);$updated=paykwik_refresh_product_prices(db(),$rate);flash('success','TCMB Euro satış kuru güncellendi: '.number_format((float)$rate['rate'],4,',','.').' TL. '.$updated.' ürün fiyatı yenilendi.');}
  elseif($resource==='paykwik'&&$action==='save_product'){
  $id=(int)($_POST['id']??0);$name=trim((string)($_POST['name']??''));$slug=trim((string)($_POST['slug']??''));
  $eur=filter_var($_POST['eur']??null,FILTER_VALIDATE_FLOAT);$margin=filter_var($_POST['margin_percent']??null,FILTER_VALIDATE_FLOAT);
