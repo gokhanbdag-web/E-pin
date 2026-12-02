@@ -7,7 +7,7 @@ function paykwik_calculate_price(float $eurAmount, float $rate, float $marginPer
     if (!is_finite($eurAmount) || !is_finite($rate) || !is_finite($marginPercent) || $eurAmount <= 0 || $rate <= 0 || $marginPercent < 0 || $marginPercent > 500) {
         throw new InvalidArgumentException('Paykwik fiyatlandırma değerleri geçersiz.');
     }
-    return round($eurAmount * $rate * (1 + $marginPercent / 100), 2, PHP_ROUND_HALF_UP);
+    return round($eurAmount * $rate * (1 + $marginPercent / 100), 0, PHP_ROUND_HALF_UP);
 }
 
 function paykwik_fetch_tcmb_rate(): array {
