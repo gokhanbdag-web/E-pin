@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_login('admin');
 require_once APP_ROOT.'/app/paykwik.php';
 $resource=(string)($_GET['section']??'overview');
+if($resource==='contact_messages'){require APP_ROOT.'/app/contact-admin.php';return;}
 $meta=[
 'categories'=>['title'=>'Oyun kategorileri','table'=>'categories','fields'=>['parent_id'=>'Üst kategori','name'=>'Kategori adı','slug'=>'URL kısa adı','description'=>'Açıklama','sort_order'=>'Sıralama','status'=>'Durum']],
 'products'=>['title'=>'Ürünler','table'=>'products','fields'=>['gallery_images'=>'Galeri görsel adresleri (satır başına bir URL)','platform'=>'Platform','region'=>'Bölge','currency'=>'Para birimi','usage_instructions'=>'Kullanım talimatları','name'=>'Ürün adı','slug'=>'URL kısa adı','category_id'=>'Kategori','short_description'=>'Kısa açıklama','description'=>'Ürün açıklaması','price'=>'Fiyat (TL)','image'=>'Görsel URL','delivery_type'=>'Teslimat türü','status'=>'Durum','sort_order'=>'Sıralama']],
