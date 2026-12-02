@@ -39,6 +39,12 @@ function seo_metadata(string $view, array $data): array {
                 $p=paykwik_page_content($settings);
                 $m['title']=$p['seo_title'];$m['description']=$p['seo_description'];$m['image']=seo_absolute(paykwik_page_image($p['image']));
             } else {
+                require_once __DIR__.'/category-editorial.php';
+                $editorial=category_editorial($c);
+                if (empty(trim((string)($c['description']??'')))) $m['description']=seo_text($editorial['intro']);
+                $items=[];
+                foreach (($data['products']??[]) as $product) $items[]=['@type'=>'ListItem','position'=>count($items)+1,'url'=>seo_absolute(url('product/'.rawurlencode($product['slug']))),'name'=>$product['name']];
+                if ($items) $m['schema'][]=$schema+['@type'=>'ItemList','itemListElement'=>$items];
                 $m['schema'][]=$schema+['@type'=>'CollectionPage','name'=>$c['name'],'url'=>$m['canonical'],'description'=>$m['description']];
                 $crumbs[]=['@type'=>'ListItem','position'=>2,'name'=>$c['name'],'item'=>$m['canonical']];
             }
