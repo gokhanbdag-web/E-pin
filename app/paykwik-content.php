@@ -11,7 +11,10 @@ function paykwik_content_fields(): array {
  'guide'=>['Paykwik nasıl satın alınır?','Listeden istediğiniz Euro paketini seçin. Ürün detayında teslimat ve fiyat bilgilerini inceleyin. Sepete ekleyin ve ödeme adımlarını tamamlayın.'],
  'pricing'=>['Paykwik fiyatları nasıl hesaplanır?','TL satış fiyatı, Euro paket tutarı, TCMB Euro döviz satış kuru ve mağazanın kâr oranı kullanılarak hesaplanır. Ödenecek tutarı sipariş öncesinde kontrol edin.'],
  'usage'=>['Paykwik kodu nasıl kullanılır?','Satın almadan önce kullanacağınız hizmetin Paykwik kabul ettiğini ve ilgili paket koşullarını doğrulayın. Teslim edilen kodu yalnızca güvenilir ve yetkili kullanım ekranında girin. Kodunuzu üçüncü kişilerle paylaşmayın.'],
- 'faq'=>['Sıkça sorulan sorular (her satır: soru | cevap)','Paykwik fiyatları neden değişir? | Euro kuru veya mağazanın kâr oranı değiştiğinde TL fiyatı değişebilir.\nHangi Euro paketleri mevcut? | Satışa açık paketler ve fiyatları yukarıdaki listede gösterilir.\nPaykwik her sitede geçerli mi? | Hayır, kullanacağınız hizmetin kabul koşullarını önceden doğrulayın.\nKod teslimatı nasıl yapılır? | Teslimat yöntemi ürün detayında belirtilir.']
+ 'faq'=>['Sıkça sorulan sorular (her satır: soru | cevap)','Paykwik fiyatları neden değişir? | Euro kuru veya mağazanın kâr oranı değiştiğinde TL fiyatı değişebilir.
+Hangi Euro paketleri mevcut? | Satışa açık paketler ve fiyatları yukarıdaki listede gösterilir.
+Paykwik her sitede geçerli mi? | Hayır, kullanacağınız hizmetin kabul koşullarını önceden doğrulayın.
+Kod teslimatı nasıl yapılır? | Teslimat yöntemi ürün detayında belirtilir.']
  ];
 }
 function paykwik_page_content(array $settings): array {
