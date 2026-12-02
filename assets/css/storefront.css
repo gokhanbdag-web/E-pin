@@ -402,3 +402,5 @@
 }
 
 .paykwik-list{display:flex;flex-direction:column;gap:0}.paykwik-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1rem;padding:1rem;border-bottom:1px solid currentColor}.paykwik-list-row p{margin:0}.paykwik-list-row a{white-space:nowrap}@media(max-width:480px){.paykwik-list-row{gap:.5rem;padding:.75rem .25rem;font-size:.9rem}}
+
+.paykwik-editorial{max-width:960px;margin:2rem auto;line-height:1.7}.paykwik-editorial section{margin:1.75rem 0}.paykwik-guide-image{display:block;width:100%;height:auto;border-radius:16px}.paykwik-editorial details{padding:1rem 0;border-bottom:1px solid currentColor}.paykwik-editorial summary{cursor:pointer;font-weight:600}
