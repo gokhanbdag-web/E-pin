@@ -98,3 +98,6 @@ jobs:
 
       - name: Paykwik isolation regression contract
         run: php tests/paykwik-isolation-contract.php
+
+      - name: Paykwik content contract
+        run: php tests/paykwik-content-contract.php
