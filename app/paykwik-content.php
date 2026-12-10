@@ -8,7 +8,7 @@ function paykwik_content_fields(): array {
  'image'=>['Görsel yolu veya HTTPS adresi','assets/images/paykwik-guide.svg'],
  'image_alt'=>['Görsel alternatif metni','Paykwik Euro paketi, TL fiyatı ve dijital kod satın alma rehberi'],
  'about'=>['Paykwik nedir?','Paykwik, mağazamızda Euro tutarıyla listelenen dijital kod ürünüdür. Kullanım koşulları ve kabul edildiği hizmetler ilgili sağlayıcıya göre değişebilir.'],
- 'guide'=>['Paykwik nasıl satın alınır?','Listeden istediğiniz Euro paketini seçin ve WhatsApp ile satın al düğmesine basın. Açılan mesajda paket ve görüntülenen TL fiyatı yer alır. Ödeme ve teslimat koşullarını temsilciyle doğrulayın.'],
+ 'guide'=>['Paykwik nasıl satın alınır?','Listeden Euro paketlerini ve güncel TL fiyatlarını inceleyebilirsiniz. Satın alma işlemleri geçici olarak kapalıdır.'],
  'pricing'=>['Paykwik fiyatları nasıl hesaplanır?','TL satış fiyatı, Euro paket tutarı, TCMB Euro döviz satış kuru ve mağazanın kâr oranı kullanılarak hesaplanır. Ödenecek tutarı sipariş öncesinde kontrol edin.'],
  'usage'=>['Paykwik kodu nasıl kullanılır?','Satın almadan önce kullanacağınız hizmetin Paykwik kabul ettiğini ve ilgili paket koşullarını doğrulayın. Teslim edilen kodu yalnızca güvenilir ve yetkili kullanım ekranında girin. Kodunuzu üçüncü kişilerle paylaşmayın.'],
  'faq'=>['Sıkça sorulan sorular (her satır: soru | cevap)','Paykwik fiyatları neden değişir? | Euro kuru veya mağazanın kâr oranı değiştiğinde TL fiyatı değişebilir.
